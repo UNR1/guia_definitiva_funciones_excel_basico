@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Definitiva de Funciones Anidadas en Excel</title>
+    <style>
+        :root {
+            --primary-color: #ec701f; /* Naranja para títulos y referencias */
+            --box-bg-color: #f7f6f2;  /* Hueso para los cuadros */
+            --page-bg-color: #fdfdfb; /* Un fondo casi blanco para suavizar */
+            --text-color: #333333;
+            --border-color: #e0e0e0;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--page-bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            padding: 30px 40px;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 25px;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: var(--text-color);
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.2em;
+            color: #6c757d;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .function-section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .function-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 2.2em;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        h3 {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+        
+        h4 {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--text-color);
+            border-left: 3px solid var(--primary-color);
+            padding-left: 15px;
+            margin-top: 25px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        code {
+            background-color: var(--box-bg-color);
+            color: #333;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-family: "Courier New", Courier, monospace;
+            font-weight: bold;
+            display: block;
+            margin: 15px 0;
+            white-space: normal;
+            word-wrap: break-word;
+            border: 1px solid #e9e5d9;
+        }
+        
+        .explanation {
+            background-color: var(--box-bg-color);
+            border: 1px solid #e9e5d9;
+            border-left: 4px solid var(--primary-color);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            margin-top: 15px;
+        }
+        
+        .explanation strong {
+            color: var(--text-color);
+        }
+
+        ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        li {
+            margin-bottom: 10px;
+        }
+        
+        li strong {
+            color: var(--primary-color);
+            display: inline-block;
+            width: 210px; /* Alinea las descripciones */
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            color: var(--primary-color);
+            font-weight: 600;
+            font-family: "Courier New", Courier, monospace;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Guía Definitiva de Funciones en Excel</h1>
+            <p>Descubre cómo anidar y combinar las funciones más importantes para pasar de los cálculos básicos a la creación de soluciones de alto impacto.</p>
+        </header>
+
+        <main>
+            <!-- SECCIÓN 1: FUNCIONES LÓGICAS -->
+            <section class="function-section">
+                <h2>1. Funciones Lógicas: SI(), Y()</h2>
+                <p>Son el cerebro de tus hojas de cálculo, permitiéndote tomar decisiones automáticas basadas en condiciones.</p>
+                
+                <h3>SI()</h3>
+                <p>Comprueba una condición. Si es verdadera, hace una cosa; si es falsa, hace otra.</p>
+                <ul>
+                    <li><strong>Sintaxis:</strong> <code>=SI(prueba_lógica, valor_si_verdadero, valor_si_falso)</code></li>
+                </ul>
+
+                <h3>Y()</h3>
+                <p>Evalúa si <strong>todas</strong> las condiciones que le pases son verdaderas. Devuelve VERDADERO o FALSO.</p>
+                <ul>
+                    <li><strong>Sintaxis:</strong> <code>=Y(condición1, condición2, ...)</code></li>
+                </ul>
+                
+                <h4>Ejemplo Anidado: SI() con Y()</h4>
+                <p><strong>Escenario:</strong> Otorgar un bono del 5% sobre las ventas (columna C) solo a los empleados del departamento "Ventas" (columna B) que superaron los $10,000.</p>
+                <code>=SI(Y(B2="Ventas", C2>10000), C2*0.05, 0)</code>
+                <div class="explanation">
+                    <strong>Desglose:</strong><br>
+                    1. <code>Y(B2="Ventas", C2>10000)</code> comprueba si ambas condiciones son ciertas.<br>
+                    2. Si lo son, <code>SI()</code> calcula el bono (C2 * 5%).<br>
+                    3. Si no, <code>SI()</code> devuelve 0.
+                </div>
+            </section>
+
+            <!-- SECCIÓN 2: FUNCIONES DE CONTEO -->
+            <section class="function-section">
+                <h2>2. Funciones de Conteo</h2>
+                <p>Te permiten cuantificar tus datos. No es lo mismo saber que tienes "muchos" clientes a saber que tienes "157".</p>
+                <ul>
+                    <li><strong>CONTAR():</strong> <code>Cuenta solo celdas con números.</code></li>
+                    <li><strong>CONTARA():</strong> <code>Cuenta celdas que no están vacías (texto, números, etc.).</code></li>
+                    <li><strong>CONTAR.SI():</strong> <code>Cuenta celdas que cumplen una condición específica.</code></li>
+                </ul>
+
+                <h4>Ejemplo Anidado: SI() con CONTAR.SI()</h4>
+                <p><strong>Escenario:</strong> Crear un sistema de registro para un evento. Al escribir un nombre en la celda E1, quieres que Excel verifique si ya está en la lista de invitados (columna A) para evitar duplicados.</p>
+                <code>=SI(CONTAR.SI(A:A, E1)>0, "Ya registrado", "Permitir registro")</code>
+                <div class="explanation">
+                    <strong>Desglose:</strong><br>
+                    1. <code>CONTAR.SI(A:A, E1)</code> cuenta cuántas veces aparece el nombre de E1 en la columna A.<br>
+                    2. Si el resultado es mayor que 0 (el nombre ya existe), <code>SI()</code> devuelve "Ya registrado".<br>
+                    3. Si es 0, significa que el nombre es nuevo y devuelve "Permitir registro".
+                </div>
+            </section>
+
+            <!-- SECCIÓN 3: FUNCIONES DE SUMA -->
+            <section class="function-section">
+                <h2>3. Funciones de Suma Condicional</h2>
+                <p>Suman tus datos, pero solo los que tú decidas. Es la base para crear reportes y dashboards dinámicos.</p>
+                <ul>
+                    <li><strong>SUMAR.SI():</strong> <code>Suma celdas que cumplen <strong>un solo</strong> criterio.</code></li>
+                    <li><strong>SUMAR.SI.CONJUNTO():</strong> <code>Suma celdas que cumplen <strong>múltiples</strong> criterios a la vez. Es más potente y recomendable.</code></li>
+                </ul>
+
+                <h4>Ejemplo: SUMAR.SI.CONJUNTO()</h4>
+                <p><strong>Escenario:</strong> Calcular el total de ventas (columna C) de la "Región Norte" (columna A) que correspondan al producto "Laptops" (columna B).</p>
+                <code>=SUMAR.SI.CONJUNTO(C2:C100, A2:A100, "Región Norte", B2:B100, "Laptops")</code>
+                <div class="explanation">
+                    <strong>Desglose:</strong><br>
+                    Primero se indica el rango a sumar (C2:C100) y luego se añaden parejas de rango/criterio. Sumará solo las filas donde todas las condiciones se cumplan.
+                </div>
+            </section>
+            
+            <!-- SECCIÓN 4: FUNCIONES DE PROMEDIO -->
+            <section class="function-section">
+                <h2>4. Funciones de Promedio Condicional</h2>
+                <p>Al igual que las de suma, te permiten obtener promedios precisos, excluyendo datos que podrían sesgar el resultado.</p>
+                 <ul>
+                    <li><strong>PROMEDIO.SI():</strong> <code>Promedio con <strong>un solo</strong> criterio.</code></li>
+                    <li><strong>PROMEDIO.SI.CONJUNTO():</strong> <code>Promedio con <strong>múltiples</strong> criterios.</code></li>
+                </ul>
+                
+                <h4>Ejemplo: PROMEDIO.SI.CONJUNTO()</h4>
+                <p><strong>Escenario:</strong> Calcular la calificación promedio (columna C) de los estudiantes de la materia "Química" (columna A) que pertenecen al "Grupo B" (columna B).</p>
+                <code>=PROMEDIO.SI.CONJUNTO(C:C, A:A, "Química", B:B, "Grupo B")</code>
+            </section>
+
+            <!-- SECCIÓN 5: FUNCIONES DE BÚSQUEDA -->
+            <section class="function-section">
+                <h2>5. Búsqueda y Referencia Avanzada</h2>
+                <p>Este es el siguiente nivel. La combinación de INDICE y COINCIDIR es la forma más flexible y potente de buscar datos, superando las limitaciones de BUSCARV.</p>
+                 <ul>
+                    <li><strong>MAX() / MIN():</strong> <code>Encuentran el valor más alto o más bajo de un rango.</code></li>
+                    <li><strong>COINCIDIR():</strong> <code>Busca un valor y devuelve su <strong>posición</strong> (número de fila).</code></li>
+                    <li><strong>INDICE():</strong> <code>Devuelve un valor de una tabla según sus <strong>coordenadas</strong> (fila y columna).</code></li>
+                </ul>
+                
+                <h4>Ejemplo Anidado #1: INDICE() y COINCIDIR()</h4>
+                <p><strong>Escenario:</strong> Quieres encontrar el salario (columna C) de un empleado específico (nombre en la celda F1), buscándolo en una lista de nombres (columna A).</p>
+                <code>=INDICE(C:C, COINCIDIR(F1, A:A, 0))</code>
+                <div class="explanation">
+                    <strong>Desglose:</strong><br>
+                    1. <code>COINCIDIR(F1, A:A, 0)</code> busca el nombre de F1 en la columna A y devuelve su número de fila (ej: 42). El `0` fuerza una coincidencia exacta.<br>
+                    2. <code>INDICE(C:C, 42)</code> va a la columna C y extrae el valor que está en la fila 42.
+                </div>
+                
+                <h4>Ejemplo Anidado #2: La Fórmula Definitiva</h4>
+                <p><strong>Escenario:</strong> Encontrar automáticamente el nombre del empleado (columna A) que realizó la venta más alta (cifras en la columna D).</p>
+                <code>=INDICE(A:A, COINCIDIR(MAX(D:D), D:D, 0))</code>
+                <div class="explanation">
+                    <strong>Desglose:</strong><br>
+                    1. <code>MAX(D:D)</code> primero encuentra el valor más alto en toda la columna de ventas.<br>
+                    2. <code>COINCIDIR()</code> toma ese valor máximo y busca en qué fila de la columna D se encuentra.<br>
+                    3. <code>INDICE()</code> usa ese número de fila para devolver el valor correspondiente de la columna A. ¡Es una búsqueda dinámica basada en un cálculo!
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            UNR1 // raul@raulmontoya.com
+        </footer>
+    </div>
+
+</body>
+</html>
